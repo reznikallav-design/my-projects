@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Алла Резник — Персональная визитка</title>
+  <style>
+    :root {
+      --main-bg: #0a0a0a;
+      --gradient: linear-gradient(90deg, #88fff7 0%, #f194ff 100%);
+      --button-bg: #181a24;
+      --button-hover-bg: #262a3a;
+      --button-glow: 0 0 16px #88fff7, 0 0 32px #f194ff;
+      --text-gradient: linear-gradient(90deg, #9fffe8 10%, #d67fff 80%);
+      --text-glow: 0 0 12px #d67fff, 0 0 6px #49c6e5;
+      --icon-color: #fff;
+      --icon-hover: #d67fff;
+    }
+
+    body {
+      background: var(--main-bg);
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(28, 29, 34, 0.93);
+      border-radius: 20px;
+      min-width: 320px;
+      max-width: 370px;
+      width: 92vw;
+      box-shadow: 0 4px 32px 0 rgba(0, 0, 0, 0.35);
+      padding: 40px 30px 32px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .name {
+      font-size: 2.3rem;
+      font-weight: 700;
+      text-align: center;
+      background: var(--text-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(var(--text-glow));
+      letter-spacing: 1px;
+    }
+
+    .spec {
+      font-size: 1.05rem;
+      text-align: center;
+      color: #b5b6b7;
+      letter-spacing: .1em;
+    }
+
+    .socials {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      padding: 8px;
+      border-radius: 50%;
+      background: #15151899;
+      transition: background .2s, box-shadow .2s, transform .2s;
+      box-shadow: none;
+    }
+
+    .social-link:hover,
+    .social-link:focus {
+      background: #1e092a99;
+      outline: none;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px #f194ff44;
+    }
+
+    .social-link svg {
+      width: 29px;
+      height: 29px;
+      fill: var(--icon-color);
+      transition: fill .2s;
+      display: block;
+    }
+
+    .social-link:hover svg,
+    .social-link:focus svg {
+      fill: var(--icon-hover);
+    }
+
+    .cta-btn {
+      margin-top: 22px;
+      padding: 18px 36px;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--button-bg);
+      cursor: pointer;
+      box-shadow: 0 0 0 0 #fff;
+      background-image: var(--gradient);
+      background-size: 200% auto;
+      background-position: 0% 100%;
+      transition:
+        background-position .4s cubic-bezier(.4, 0, .2, 1),
+        box-shadow .24s cubic-bezier(.5, 1.5, .65, 1.18),
+        transform .19s;
+      filter: drop-shadow(var(--button-glow));
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cta-btn:hover,
+    .cta-btn:focus {
+      background-position: 100% 100%;
+      transform: translateY(-2px) scale(1.028);
+      box-shadow: 0 0 20px 8px #e8aaff55;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 0 0 0 #e8aaff;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 28px 8vw 20px 8vw;
+      }
+
+      .name {
+        font-size: 1.42rem;
+      }
+
+      .spec {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="name">Алла Резник</div>
+    <div class="spec">Подключение поставщиков</div>
+    <div class="socials">
+      <a href="https://t.me/+TEuoTGPN39IzNzEy" class="social-link" target="_blank" aria-label="Telegram">
+        <!-- Telegram SVG -->
+        <svg viewBox="0 0 50 50">
+          <g>
+            <circle cx="25" cy="25" r="25" fill="none" />
+            <path
+              d="M10.7,25.2l5.5,2.3,3.9,11.5c.3.9,1.3,1,1.8.3l5.2-7,8.6,6.3c1,.7,2.3.2,2.6-.9l6.9-27.1c.3-1-0.7-1.8-1.7-1.5l-34,13.2c-1.3.5-1.2,2.3.1,2.8ZM20.8,36.7l-3.3-9.6,13.2-8.2-9.9,10.7ZM38.9,38.5,21.6,26.2l18.9-14.3-1.6,26.6Z" />
+          </g>
+        </svg>
+      </a>
+    </div>
+    <a href="https://t.me/+TEuoTGPN39IzNzEy" tabindex="-1">
+      <button class="cta-btn" type="button" onclick="window.open('https://t.me/+TEuoTGPN39IzNzEy','_blank');">
+        Написать мне
+      </button>
+    </a>
+  </div>
+</body>
+
+</html>
