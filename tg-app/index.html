@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>AI Specialist</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== ЭКРАН 1: ГЛАВНАЯ ===== -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div class="avatar">
+        <img src="https://api.dicebear.com/9.x/initials/svg?seed=AI&backgroundColor=6c5ce7&textColor=ffffff" alt="Avatar" width="80" height="80">
+      </div>
+      <h1 class="specialist-name">Алексей Резник</h1>
+      <p class="specialist-title">Цифровой / ИИ-специалист</p>
+      <div class="stats">
+        <span class="stat-item">&#9733; 4.9</span>
+        <span class="stat-dot">&middot;</span>
+        <span class="stat-item">52 проекта</span>
+      </div>
+      <p class="greeting" id="greeting"></p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Направления</h2>
+      <div class="chips-scroll" id="categories-home">
+        <button class="chip" data-category="ai" onclick="App.goToCatalog('ai')">&#129302; ИИ-решения</button>
+        <button class="chip" data-category="design" onclick="App.goToCatalog('design')">&#127912; Дизайн</button>
+        <button class="chip" data-category="bots" onclick="App.goToCatalog('bots')">&#128172; Чат-боты</button>
+        <button class="chip" data-category="auto" onclick="App.goToCatalog('auto')">&#128202; Автоматизация</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">Популярное</h2>
+      <div id="featured-service"></div>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН 2: КАТАЛОГ ===== -->
+  <div id="screen-catalog" class="screen">
+    <h1 class="page-title">Услуги</h1>
+    <div class="chips-scroll" id="filter-chips"></div>
+    <div class="services-list" id="services-list"></div>
+  </div>
+
+  <!-- ===== ЭКРАН 3: ДЕТАЛИ УСЛУГИ ===== -->
+  <div id="screen-detail" class="screen">
+    <div class="gallery" id="detail-gallery"></div>
+    <div class="gallery-dots" id="gallery-dots"></div>
+    <div class="detail-content" id="detail-content"></div>
+  </div>
+
+  <!-- ===== ЭКРАН 4: ЗАПИСЬ ===== -->
+  <div id="screen-booking" class="screen">
+    <div class="booking-summary" id="booking-summary"></div>
+
+    <div class="section">
+      <h2 class="section-title">Выберите дату</h2>
+      <div class="dates-scroll" id="dates-scroll"></div>
+    </div>
+
+    <div class="section" id="slots-section" style="display:none;">
+      <h2 class="section-title">Выберите время</h2>
+      <div class="slots-grid" id="slots-grid"></div>
+      <p class="slots-hint" id="slots-hint"></p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <h2 class="section-title">Ваши данные</h2>
+      <div class="user-data" id="user-data"></div>
+    </div>
+
+    <div class="section">
+      <label class="input-label" for="comment-input">Комментарий (опционально)</label>
+      <textarea id="comment-input" class="textarea" placeholder="Опишите задачу или пожелания..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <!-- ===== ЭКРАН 5: УСПЕХ ===== -->
+  <div id="screen-success" class="screen">
+    <div class="success-content">
+      <div class="success-icon">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="var(--tg-theme-button-color, #3390ec)" stroke-width="4" class="success-circle"/>
+          <polyline points="35,62 52,78 85,42" fill="none" stroke="var(--tg-theme-button-color, #3390ec)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="success-check"/>
+        </svg>
+      </div>
+      <h1 class="success-title">Запись подтверждена!</h1>
+      <div class="success-card" id="success-card"></div>
+      <p class="success-hint">Уведомление отправлено в чат с ботом &#128172;</p>
+      <button class="btn-share" onclick="App.share()">Поделиться с другом &#128228;</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
